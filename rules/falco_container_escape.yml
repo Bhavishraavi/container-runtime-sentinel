@@ -1,0 +1,110 @@
+- list: shell_binaries
+  items: [sh, bash, dash, zsh, ash]
+
+- list: web_app_servers
+  items: [nginx, gunicorn, uvicorn, node, java, apache2, php-fpm]
+
+- list: escape_binaries
+  items: [nsenter, unshare, chroot, capsh]
+
+- list: reverse_shell_procs
+  items: [sh, bash, dash, nc, ncat, socat, python3]
+
+- list: sensitive_credential_files
+  items: [/etc/shadow, /root/.ssh/id_rsa, /etc/kubernetes/admin.conf]
+
+- list: trusted_auth_daemons
+  items: [sshd, sudo, su, systemd, login]
+
+- list: kernel_mgmt_binaries
+  items: [insmod, modprobe, bpftool]
+
+- list: package_mgmt_binaries
+  items: [apt, apt-get, apk, yum, dnf, pip3]
+
+- list: shell_or_net_tools
+  items: [cat, curl, wget, sh, bash, python3]
+
+- macro: spawned_process
+  condition: (evt.type in (execve, execveat))
+
+- macro: file_open
+  condition: (evt.type in (open, openat))
+
+- macro: container
+  condition: (container.id != "host")
+
+- rule: Terminal Shell Spawned by Web or App Runtime in Container
+  id: FALCO-001
+  desc: Detects web or API runtimes spawning an interactive shell inside a container, excluding healthchecks.
+  condition: >
+    spawned_process and container and
+    proc.pname in (web_app_servers) and
+    proc.name in (shell_binaries) and
+    not proc.cmdline contains "healthcheck"
+  priority: HIGH
+  tags: [container, shell, attack.execution, attack.T1059.004]
+
+- rule: Container Escape via Namespace or Host Socket Access
+  id: FALCO-002
+  desc: Detects container breakout tools (nsenter/unshare), Docker socket access, or /proc/1/ns manipulation.
+  condition: >
+    container and (
+      proc.name in (escape_binaries) or
+      fd.name contains "/proc/1/ns" or
+      proc.cmdline contains "release_agent" or
+      fd.name = "/var/run/docker.sock"
+    )
+  priority: CRITICAL
+  tags: [container, escape, attack.privilege_escalation, attack.T1611]
+
+- rule: Outbound Reverse Shell Connection from Container
+  id: FALCO-003
+  desc: Detects shells or interpreters initiating external outbound socket connections from inside a container.
+  condition: >
+    evt.type = connect and container and
+    proc.name in (reverse_shell_procs) and
+    not fd.sip startswith "127." and
+    not fd.sip startswith "10." and
+    fd.sport exists
+  priority: CRITICAL
+  tags: [container, network, attack.execution, attack.T1059.004]
+
+- rule: Read Sensitive Host or Cluster Credential File
+  id: FALCO-004
+  desc: Detects reads of /etc/shadow, SSH private keys, or kubeconfig admin files by untrusted processes inside containers.
+  condition: >
+    file_open and container and
+    fd.name in (sensitive_credential_files) and
+    not proc.name in (trusted_auth_daemons)
+  priority: HIGH
+  tags: [container, credentials, attack.credential_access, attack.T1552.001]
+
+- rule: Kernel Module or eBPF Program Load Attempt
+  id: FALCO-005
+  desc: Detects kernel module or eBPF loading via bpf/init_module/finit_module syscalls or management binaries.
+  condition: >
+    evt.type in (init_module, finit_module, bpf) or
+    (spawned_process and proc.name in (kernel_mgmt_binaries))
+  priority: CRITICAL
+  tags: [kernel, ebpf, attack.persistence, attack.T1547.006]
+
+- rule: Runtime Package Manager Execution in Production Container
+  id: FALCO-006
+  desc: Detects package installation inside running production containers (drift from immutable image), excluding builder containers.
+  condition: >
+    spawned_process and container and
+    proc.name in (package_mgmt_binaries) and
+    not container.image.repository contains "builder"
+  priority: MEDIUM
+  tags: [container, drift, attack.command_and_control, attack.T1105]
+
+- rule: Kubernetes ServiceAccount Token Scraping via Shell or HTTP Tool
+  id: FALCO-007
+  desc: Detects direct reading of Kubernetes ServiceAccount tokens by shells or HTTP utilities inside an application container.
+  condition: >
+    file_open and container and
+    fd.name contains "/var/run/secrets/kubernetes.io/serviceaccount/token" and
+    proc.name in (shell_or_net_tools)
+  priority: HIGH
+  tags: [kubernetes, credentials, attack.credential_access, attack.T1552.007]
