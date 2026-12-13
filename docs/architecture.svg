@@ -3,7 +3,7 @@
   <rect x="16" y="16" width="1168" height="678" rx="14" fill="#0b1222" stroke="#1e293b" stroke-width="2"/>
 
   <!-- Header -->
-  <text x="44" y="58" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Container Runtime Sentinel — Architecture &amp; What Was Achieved</text>
+  <text x="44" y="58" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Container Runtime Sentinel — Architecture</text>
   <text x="44" y="84" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Multi-Line Linux auditd Correlator · Falco Macro/List Compiler · Container Process Lineage · JSD/PSI Behavioral Drift</text>
 
   <rect x="944" y="36" width="212" height="42" rx="21" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
@@ -73,7 +73,7 @@
   <polygon points="983,498 977,488 989,488" fill="#475569"/>
 
   <!-- Row 3: Verified Outcomes -->
-  <text x="44" y="486" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 3 · VERIFIED OUTCOMES &amp; DELIVERABLES</text>
+  <text x="44" y="486" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 3 · BENCHMARKS &amp; OUTPUTS</text>
 
   <rect x="44" y="500" width="263" height="98" rx="10" fill="#111b30" stroke="#10b981" stroke-width="1.5"/>
   <text x="62" y="528" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">100% / 0% FPR</text>
@@ -97,7 +97,7 @@
 
   <!-- Summary Footer -->
   <rect x="44" y="616" width="1112" height="58" rx="10" fill="#0f1c2e" stroke="#1e3a5f" stroke-width="1.5"/>
-  <text x="64" y="641" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">WHAT THIS ACHIEVES:</text>
-  <text x="228" y="641" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Unifies kernel-level Linux auditd decoding, rule-based Falco detections, parent-child container escape trees,</text>
+  <text x="64" y="641" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">SYSTEM PIPELINE:</text>
+  <text x="200" y="641" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Unifies kernel-level Linux auditd decoding, rule-based Falco detections, parent-child container escape trees,</text>
   <text x="64" y="661" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">and statistical behavioral drift detection into one CI-verified runtime security platform (complementing static K8s manifest scanning).</text>
 </svg>
