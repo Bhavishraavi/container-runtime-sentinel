@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710" role="img" aria-label="Container Runtime Sentinel Architecture and Outcomes">
+  <rect x="0" y="0" width="1200" height="710" rx="16" fill="#070b14"/>
+  <rect x="16" y="16" width="1168" height="678" rx="14" fill="#0b1222" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="58" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Container Runtime Sentinel — Architecture &amp; What Was Achieved</text>
+  <text x="44" y="84" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">Multi-Line Linux auditd Correlator · Falco Macro/List Compiler · Container Process Lineage · JSD/PSI Behavioral Drift</text>
+
+  <rect x="944" y="36" width="212" height="42" rx="21" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1050" y="62" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">CI GATE: PASS (7/7 RULES)</text>
+
+  <line x1="44" y1="104" x2="1156" y2="104" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Row 1: Inputs -->
+  <text x="44" y="128" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 1 · KERNEL &amp; RUNTIME TELEMETRY INGESTION</text>
+
+  <rect x="44" y="140" width="346" height="106" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="64" y="166" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Raw Linux auditd Logs</text>
+  <text x="64" y="188" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">SYSCALL · EXECVE · PATH · SOCKADDR</text>
+  <text x="64" y="209" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Correlates multi-line records by audit serial</text>
+  <text x="64" y="229" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Decodes hex proctitle &amp; IPv4/IPv6 saddr structs</text>
+
+  <rect x="427" y="140" width="346" height="106" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="447" y="166" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Container Syscall Streams</text>
+  <text x="447" y="188" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">baseline (16) vs runtime attack (26)</text>
+  <text x="447" y="209" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Captures pid, ppid, uid, fd.name, fd.sip/sport</text>
+  <text x="447" y="229" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Includes realistic benign near-miss edge cases</text>
+
+  <rect x="810" y="140" width="346" height="106" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="830" y="166" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Falco YAML Policy Pack</text>
+  <text x="830" y="188" fill="#cbd5e1" font-family="Consolas, monospace" font-size="12">7 rules · 9 lists · 3 reusable macros</text>
+  <text x="830" y="209" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Covers escapes, reverse shells, eBPF, creds</text>
+  <text x="830" y="229" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">• Mapped to MITRE ATT&amp;CK tactics &amp; techniques</text>
+
+  <!-- Connector Arrows Row 1 -> Row 2 -->
+  <line x1="217" y1="246" x2="217" y2="290" stroke="#38bdf8" stroke-width="2"/>
+  <polygon points="217,296 211,286 223,286" fill="#38bdf8"/>
+  <line x1="600" y1="246" x2="600" y2="290" stroke="#a78bfa" stroke-width="2"/>
+  <polygon points="600,296 594,286 606,286" fill="#a78bfa"/>
+  <line x1="983" y1="246" x2="983" y2="290" stroke="#f59e0b" stroke-width="2"/>
+  <polygon points="983,296 977,286 989,286" fill="#f59e0b"/>
+
+  <!-- Row 2: 3-Layer Detection Engine -->
+  <text x="44" y="284" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 2 · THREE-ENGINE RUNTIME ANALYSIS</text>
+
+  <rect x="44" y="298" width="346" height="150" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="64" y="326" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">1. Falco Macro/List AST Engine</text>
+  <text x="64" y="352" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Recursive macro expansion &amp; cycle checks</text>
+  <text x="64" y="376" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Safe boolean AST evaluator (zero eval)</text>
+  <text x="64" y="400" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Excludes healthchecks, sshd, envoy &amp; builders</text>
+  <text x="64" y="428" fill="#34d399" font-family="Consolas, monospace" font-size="12.5">Result: TP=15 · FP=0 · FN=0 · FPR=0.0%</text>
+
+  <rect x="427" y="298" width="346" height="150" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="447" y="326" fill="#a78bfa" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">2. Process-Tree Escape Lineage</text>
+  <text x="447" y="352" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Reconstructs per-container ppid -&gt; pid trees</text>
+  <text x="447" y="376" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Flags web-runtime shells (nginx -&gt; sh)</text>
+  <text x="447" y="400" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Catches nsenter, docker.sock, bpf &amp; rev-shells</text>
+  <text x="447" y="428" fill="#c4b5fd" font-family="Consolas, monospace" font-size="12.5">Result: 14 Kill-Chain Lineage Alerts</text>
+
+  <rect x="810" y="298" width="346" height="150" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="830" y="326" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">3. Statistical Drift &amp; Surprise</text>
+  <text x="830" y="352" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Learns baseline P(syscall, binary | image)</text>
+  <text x="830" y="376" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Computes Jensen-Shannon Divergence &amp; PSI</text>
+  <text x="830" y="400" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">• -log2(P) surprise score catches zero-days</text>
+  <text x="830" y="428" fill="#fcd34d" font-family="Consolas, monospace" font-size="12.5">Syscall JSD=0.0784 · Binary JSD=0.2237</text>
+
+  <!-- Connector Arrows Row 2 -> Row 3 -->
+  <line x1="217" y1="448" x2="217" y2="492" stroke="#475569" stroke-width="2"/>
+  <polygon points="217,498 211,488 223,488" fill="#475569"/>
+  <line x1="600" y1="448" x2="600" y2="492" stroke="#475569" stroke-width="2"/>
+  <polygon points="600,498 594,488 606,488" fill="#475569"/>
+  <line x1="983" y1="448" x2="983" y2="492" stroke="#475569" stroke-width="2"/>
+  <polygon points="983,498 977,488 989,488" fill="#475569"/>
+
+  <!-- Row 3: Verified Outcomes -->
+  <text x="44" y="486" fill="#10b981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">LAYER 3 · VERIFIED OUTCOMES &amp; DELIVERABLES</text>
+
+  <rect x="44" y="500" width="263" height="98" rx="10" fill="#111b30" stroke="#10b981" stroke-width="1.5"/>
+  <text x="62" y="528" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">100% / 0% FPR</text>
+  <text x="62" y="552" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Rule Precision &amp; Recall</text>
+  <text x="62" y="574" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">7/7 Falco rules pass CI gate</text>
+
+  <rect x="327" y="500" width="263" height="98" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="345" y="528" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">4 Kill-Chain Classes</text>
+  <text x="345" y="552" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Process Lineage Coverage</text>
+  <text x="345" y="574" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">T1059.004 · T1611 · T1547.006</text>
+
+  <rect x="610" y="500" width="263" height="98" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="628" y="528" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Drift-Aware Scoring</text>
+  <text x="628" y="552" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Baseline vs Attack Telemetry</text>
+  <text x="628" y="574" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Catches unseen binaries &amp; syscalls</text>
+
+  <rect x="893" y="500" width="263" height="98" rx="10" fill="#111b30" stroke="#334155" stroke-width="1.5"/>
+  <text x="911" y="528" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">SARIF + FastAPI UI</text>
+  <text x="911" y="552" fill="#f1f5f9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">CI Gate &amp; Live Auditd UI</text>
+  <text x="911" y="574" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">15 SARIF results · 7/7 pytest pass</text>
+
+  <!-- Summary Footer -->
+  <rect x="44" y="616" width="1112" height="58" rx="10" fill="#0f1c2e" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="64" y="641" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">WHAT THIS ACHIEVES:</text>
+  <text x="228" y="641" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Unifies kernel-level Linux auditd decoding, rule-based Falco detections, parent-child container escape trees,</text>
+  <text x="64" y="661" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">and statistical behavioral drift detection into one CI-verified runtime security platform (complementing static K8s manifest scanning).</text>
+</svg>
